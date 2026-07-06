@@ -1,0 +1,6 @@
+Maria Perez
+
+Estudiante de 8vo ciclo de Ingenieria de Sistemas.
+
+Experiencia en proyectos universitarios de desarrollo web, automatizacion de procesos y bases de datos.
+Herramientas: JavaScript, Python, SQL, HTML, CSS, Google Apps Script, Git, GitHub y Visual Studio Code.
