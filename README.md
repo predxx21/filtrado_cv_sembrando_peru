@@ -1,31 +1,39 @@
 # Filtro avanzado de CV
 
-Aplicacion en PHP, HTML y CSS para subir CVs y evaluarlos segun criterios por area y puesto.
+Aplicacion web en Next.js para subir CVs y evaluarlos segun criterios por area y puesto.
 
-## Requisitos
+## Ejecutar en local
 
-- PHP 8 o superior.
-- Extension `ZipArchive` habilitada para leer archivos DOCX.
-- Opcional: `pdftotext` instalado para extraer mejor el contenido de PDFs.
-
-## Ejecutar
-
-Desde esta carpeta:
+Instala dependencias:
 
 ```bash
-C:\xampp\php\php.exe -S 127.0.0.1:8000 -t .
+npm install
+```
+
+Inicia el servidor de desarrollo:
+
+```bash
+npm run dev
 ```
 
 Luego abre:
 
 ```text
-http://127.0.0.1:8000
+http://localhost:3000
 ```
 
-En Windows tambien puedes abrir:
+## Subir a Vercel
+
+1. Sube el proyecto a GitHub.
+2. Entra a Vercel y elige `Add New Project`.
+3. Importa el repositorio.
+4. Vercel detectara Next.js automaticamente.
+5. Usa estos comandos:
 
 ```text
-start-server.bat
+Build Command: npm run build
+Output Directory: .next
+Install Command: npm install
 ```
 
 ## Formatos aceptados
@@ -34,13 +42,6 @@ start-server.bat
 - `.pdf`
 - `.txt`
 
-## PDFs
+## Nota sobre PDFs
 
-El sistema intenta leer PDFs en este orden:
-
-1. `pdftotext`, si esta instalado.
-2. Lectura basica interna del PDF.
-3. OCR automatico con Tesseract + Poppler, si estan instalados.
-4. Conversion interna a DOCX/TXT con LibreOffice, si esta instalado.
-
-El proyecto incluye `tools/tessdata/spa.traineddata` para que Tesseract pueda aplicar OCR en español. Los PDFs escaneados como imagen requieren Tesseract + Poppler instalados.
+En Vercel se leen correctamente los PDFs que tienen texto seleccionable. Si el PDF es escaneado como imagen, se necesita OCR externo o subir una version DOCX/TXT.

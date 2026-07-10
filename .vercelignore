@@ -1,0 +1,7 @@
+uploads/*
+tools/
+*.php
+src/
+assets/
+samples/
+start-server.bat
