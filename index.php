@@ -1,6 +1,11 @@
 <?php
 declare(strict_types=1);
 
+@ini_set('max_file_uploads', '100');
+@ini_set('max_execution_time', '300');
+@ini_set('max_input_time', '300');
+@ini_set('memory_limit', '512M');
+
 $criteria = require __DIR__ . '/src/criteria.php';
 require __DIR__ . '/src/CvFilter.php';
 
@@ -333,7 +338,7 @@ function academicConditionClass(array $degreeBlock): string
                 <div class="field file-field">
                     <label for="cvs">CVs</label>
                     <input id="cvs" name="cvs[]" type="file" accept=".docx,.pdf,.txt" multiple required>
-                    <span>DOCX, PDF o TXT · max. <?= e((string) $general['max_upload_mb']); ?> MB</span>
+                    <span>DOCX, PDF o TXT · max. <?= e((string) $general['max_upload_mb']); ?> MB · puedes seleccionar varios CVs y evaluarlos en un solo envío.</span>
                 </div>
 
                 <div class="form-grid">

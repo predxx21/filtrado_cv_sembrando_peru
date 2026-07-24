@@ -45,3 +45,16 @@ Install Command: npm install
 ## Nota sobre PDFs
 
 En Vercel se leen correctamente los PDFs que tienen texto seleccionable. Si el PDF es escaneado como imagen, se necesita OCR externo o subir una version DOCX/TXT.
+
+Para habilitar OCR externo localmente:
+
+1. Instala Tesseract OCR.
+2. Instala Poppler para obtener `pdftoppm`.
+3. Agrega los binarios al PATH o define estas variables de entorno:
+
+```bash
+OCR_TESSERACT_BIN="C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+OCR_PDFTOPPM_BIN="C:\\Program Files\\poppler\\Library\\bin\\pdftoppm.exe"
+```
+
+Si usas Windows y no tienes estas herramientas, la app mostrara un mensaje claro pidiendo OCR o un archivo DOCX/TXT.

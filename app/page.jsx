@@ -11,6 +11,7 @@ export default function Home() {
   const [results, setResults] = useState([]);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [selectedFileCount, setSelectedFileCount] = useState(0);
 
   const groupedPositions = useMemo(() => {
     return criteria.positions.reduce((groups, item, index) => {
@@ -72,8 +73,19 @@ export default function Home() {
         <form className="upload-form" onSubmit={handleSubmit}>
           <div className="field file-field">
             <label htmlFor="cvs">CVs</label>
-            <input id="cvs" name="cvs" type="file" accept=".docx,.pdf,.txt" multiple required />
-            <span>DOCX, PDF o TXT · max. {criteria.general.maxUploadMb} MB</span>
+            <input
+              id="cvs"
+              name="cvs"
+              type="file"
+              accept=".docx,.pdf,.txt"
+              multiple
+              required
+              onChange={(event) => setSelectedFileCount(event.target.files?.length || 0)}
+            />
+            <span>
+              DOCX, PDF o TXT · max. {criteria.general.maxUploadMb} MB · puedes seleccionar varios CVs y evaluarlos en un solo envío.
+            </span>
+            {selectedFileCount > 0 ? <span>{selectedFileCount} archivo(s) seleccionado(s)</span> : null}
           </div>
 
           <div className="field">
@@ -119,7 +131,7 @@ export default function Home() {
           </div>
 
           <button className="primary-button" type="submit" disabled={loading}>
-            {loading ? 'Evaluando...' : 'Evaluar CVs'}
+            {loading ? 'Evaluando...' : selectedFileCount > 1 ? `Evaluar ${selectedFileCount} CVs` : 'Evaluar CVs'}
           </button>
         </form>
       </section>
